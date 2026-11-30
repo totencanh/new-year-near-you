@@ -30,30 +30,34 @@ const modalBody = document.getElementById('modal-body');
 
 // --- Scene Setup ---
 const scene = new THREE.Scene();
-const targetFogColor = new THREE.Color(0x1c070c);
-scene.fog = new THREE.FogExp2(0x1c070c, 0.02);
+const targetFogColor = new THREE.Color(0x3a0b14);
+scene.fog = new THREE.FogExp2(0x3a0b14, 0.015);
 const camera = new THREE.PerspectiveCamera(44, window.innerWidth / window.innerHeight, 0.1, 100);
 
 const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: 'high-performance' });
 renderer.setSize(window.innerWidth, window.innerHeight);
 renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.22;
+renderer.toneMappingExposure = 1.26;
 container.appendChild(renderer.domElement);
 
 // --- Lighting ---
-const hemiLight = new THREE.HemisphereLight(0xfff4e4, 0x562620, 1.75);
+const hemiLight = new THREE.HemisphereLight(0xfff5e6, 0x6b2f24, 2.0);
 scene.add(hemiLight);
 
-const keyLight = new THREE.DirectionalLight(0xfff5dc, 2.35);
+const keyLight = new THREE.DirectionalLight(0xfff5dc, 2.45);
 keyLight.position.set(5, 8, 6);
 scene.add(keyLight);
 
-const rimLight = new THREE.DirectionalLight(0xff758f, 1.4);
+const rimLight = new THREE.DirectionalLight(0xff8ca8, 1.45);
 rimLight.position.set(-5, 3.5, -4.5);
 scene.add(rimLight);
 
-const canopyGlow = new THREE.PointLight(0xffb703, 1.15, 15);
+const fillLight = new THREE.PointLight(0xffcf99, 1.05, 16);
+fillLight.position.set(-2.2, -1.6, 5.2);
+scene.add(fillLight);
+
+const canopyGlow = new THREE.PointLight(0xffb703, 1.25, 16);
 canopyGlow.position.set(0, 0.5, 1.6);
 scene.add(canopyGlow);
 
@@ -84,8 +88,8 @@ const state = {
   targetYaw: 0.15,
   pitch: 0.08,
   targetPitch: 0.08,
-  distance: 10.4,
-  targetDistance: 10.4,
+  distance: 10.7,
+  targetDistance: 10.7,
   handOffsetX: 0,
   handOffsetY: 0,
   targetHandOffsetX: 0,
@@ -107,32 +111,34 @@ function setMode(mode) {
   state.mode = mode;
   document.body.classList.toggle('bloom-active', mode === 'open');
   state.targetGather = mode === 'fist' ? 1.0 : 0.0;
-  state.targetDistance = mode === 'fist' ? 10.4 : 11.0;
+  state.targetDistance = mode === 'fist' ? 10.7 : 11.0;
 }
 
 function updateSceneMood() {
   if (state.nightMode) {
-    targetFogColor.setHex(0x050919);
-    hemiLight.color.setHex(0xb8ceff);
-    hemiLight.groundColor.setHex(0x211528);
-    hemiLight.intensity = 1.2;
-    keyLight.color.setHex(0xdce8ff);
-    keyLight.intensity = 1.85;
-    rimLight.color.setHex(state.theme === 'mai' ? 0xffc857 : 0xff758f);
-    rimLight.intensity = 1.55;
-    canopyGlow.color.setHex(0xffbe3b);
-    canopyGlow.intensity = 1.95;
+    targetFogColor.setHex(0x131333);
+    hemiLight.color.setHex(0xc8d8ff);
+    hemiLight.groundColor.setHex(0x3a2433);
+    hemiLight.intensity = 1.45;
+    keyLight.color.setHex(0xffe8c8);
+    keyLight.intensity = 2.0;
+    rimLight.color.setHex(state.theme === 'mai' ? 0xffc857 : 0xff85a4);
+    rimLight.intensity = 1.6;
+    fillLight.intensity = 0.72;
+    canopyGlow.color.setHex(0xffc247);
+    canopyGlow.intensity = 2.05;
   } else {
-    targetFogColor.setHex(state.theme === 'mai' ? 0x1a0f04 : 0x1c070c);
-    hemiLight.color.setHex(0xfff4e4);
-    hemiLight.groundColor.setHex(0x562620);
-    hemiLight.intensity = 1.75;
+    targetFogColor.setHex(state.theme === 'mai' ? 0x361b06 : 0x3a0b14);
+    hemiLight.color.setHex(0xfff5e6);
+    hemiLight.groundColor.setHex(0x6b2f24);
+    hemiLight.intensity = 2.0;
     keyLight.color.setHex(0xfff5dc);
-    keyLight.intensity = 2.35;
-    rimLight.color.setHex(state.theme === 'mai' ? 0xffd166 : 0xff758f);
-    rimLight.intensity = 1.4;
-    canopyGlow.color.setHex(state.theme === 'mai' ? 0xffb703 : 0xff7aa8);
-    canopyGlow.intensity = 1.15;
+    keyLight.intensity = 2.45;
+    rimLight.color.setHex(state.theme === 'mai' ? 0xffd166 : 0xff8ca8);
+    rimLight.intensity = 1.45;
+    fillLight.intensity = 1.05;
+    canopyGlow.color.setHex(state.theme === 'mai' ? 0xffb703 : 0xff85a8);
+    canopyGlow.intensity = 1.25;
   }
   backdrop.setMood(state.theme, state.nightMode);
 }
@@ -387,7 +393,7 @@ function animate() {
   state.pitch = THREE.MathUtils.lerp(state.pitch, finalTargetPitch, 1 - Math.exp(-orbitRate * dt));
   state.distance = THREE.MathUtils.lerp(state.distance, state.targetDistance, 1 - Math.exp(-4.5 * dt));
 
-  const targetY = -0.24;
+  const targetY = -0.36;
   camera.position.x = Math.sin(state.yaw) * Math.cos(state.pitch) * state.distance;
   camera.position.y = targetY + Math.sin(state.pitch) * state.distance;
   camera.position.z = Math.cos(state.yaw) * Math.cos(state.pitch) * state.distance;
