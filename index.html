@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Xuân Khai Hoa — Cây Đào & Cây Mai Tương Tác</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- Three.js import map -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <!-- MediaPipe Hands -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body class="theme-dao">
+  <!-- Cinematic Color Grading & Optical Atmosphere Layer -->
+  <div class="scene-backdrop" aria-hidden="true">
+    <div class="backdrop-sky"></div>
+    <div class="backdrop-halo"></div>
+    <div class="backdrop-anamorphic"></div>
+    <div class="backdrop-lantern-glow left"></div>
+    <div class="backdrop-lantern-glow right"></div>
+    <div class="backdrop-surface"></div>
+    <div class="backdrop-grain"></div>
+  </div>
+
+  <!-- Fullscreen 3D Canvas -->
+  <div id="canvas-container"></div>
+
+  <!-- Subtle vignette & ambient glow overlay -->
+  <div class="ambient-overlay"></div>
+
+  <!-- Top Header Bar -->
+  <header class="hud-top">
+    <div class="brand" title="Nắm tay gom cành nở rộ • Xòe tay bay cánh hoa &amp; ký ức">
+      <div class="brand-seal" id="brand-seal" title="Đổi chế độ Ngày / Đêm Giao Thừa">春</div>
+      <div class="brand-text">
+        <h1>Xuân Khai Hoa</h1>
+      </div>
+    </div>
+
+    <div class="top-controls">
+      <!-- Tree Type Switcher -->
+      <div class="segmented-control" role="group" aria-label="Chọn loại cây Tết">
+        <button id="btn-theme-dao" class="seg-btn active" data-theme="dao">
+          <span class="dot dot-dao"></span> Cây Đào
+        </button>
+        <button id="btn-theme-mai" class="seg-btn" data-theme="mai">
+          <span class="dot dot-mai"></span> Cây Mai
+        </button>
+      </div>
+
+      <!-- Upload Memories -->
+      <label class="action-pill" for="photo-upload" title="Tải ảnh kỷ niệm từ máy của bạn">
+        <span>🖼️ Thêm ảnh</span>
+        <input id="photo-upload" type="file" accept="image/*" multiple hidden />
+      </label>
+
+      <!-- Sound toggle -->
+      <button id="btn-sound" class="icon-pill active" title="Bật/Tắt âm thanh chuông xuân">
+        🔔
+      </button>
+    </div>
+  </header>
+
+  <!-- Floating Toast for Photo / Lì Xì / Camera -->
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- Corner Camera Launch Button (Bottom Right) -->
+  <button id="btn-camera" class="cam-corner-btn" title="Bật nhận diện cử chỉ tay qua webcam">
+    <span class="sensor-dot" id="cam-dot"></span>
+    <span id="cam-btn-text">Bật Camera</span>
+  </button>
+
+  <!-- Webcam PIP Preview with Festive Tết Frame -->
+  <div id="camera-panel" class="camera-panel hidden">
+    <span class="tet-corner tl" aria-hidden="true"></span>
+    <span class="tet-corner tr" aria-hidden="true"></span>
+    <span class="tet-corner bl" aria-hidden="true"></span>
+    <span class="tet-corner br" aria-hidden="true"></span>
+    <div class="camera-header">
+      <span class="cam-title">
+        <span class="cam-lantern" aria-hidden="true">🏮</span>
+        <span id="hand-state-badge">Đang tìm tay...</span>
+      </span>
+      <button id="btn-close-cam" class="mini-close" title="Tắt camera">Tắt ✕</button>
+    </div>
+    <div class="camera-frame-body">
+      <div class="camera-viewport">
+        <video id="webcam-video" autoplay playsinline muted></video>
+        <canvas id="hand-overlay"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal for Inspecting Memory Photo or Opening Lì Xì -->
+  <div id="inspect-modal" class="inspect-modal hidden">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-card" id="modal-card">
+      <button class="modal-close" id="modal-close">✕</button>
+      <div id="modal-body"></div>
+    </div>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

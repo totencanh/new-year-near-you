@@ -1,0 +1,9 @@
+{
+  "name": "cay-tet-bung-no",
+  "version": "1.0.0",
+  "description": "Trải nghiệm 3D Cây Đào / Cây Mai Tết tương tác bằng cử chỉ tay (MediaPipe Hands) và búng tay nở hoa",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  }
+}
